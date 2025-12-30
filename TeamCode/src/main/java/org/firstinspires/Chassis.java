@@ -4,8 +4,8 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
-@TeleOp(name = "Chassis", group = "Test")
-public class Chassis extends LinearOpMode {
+@TeleOp(name = "TeleOpControlLinearOpMode", group = "Test")
+public class TeleOpControlLinearOpMode extends LinearOpMode {
 
     private DcMotorEx motor1; // 右前
     private DcMotorEx motor2; // 左前
@@ -41,10 +41,10 @@ public class Chassis extends LinearOpMode {
             double turn = gamepad1.left_stick_x; // 转向（右为正）
 
             // 计算四轮功率
-            double power1 = y - x - turn; // 右前
-            double power2 = y + x + turn; // 左前
-            double power3 = y - x + turn; // 左后
-            double power4 = y + x - turn; // 右后
+            double power1 = y - x + turn; // 右前
+            double power2 = y + x - turn; // 左前
+            double power3 = -y + x + turn; // 左后
+            double power4 = -y - x - turn; // 右后
 
             // 归一化功率，防止超出 [-1, 1]
             double max = Math.max(1.0, Math.max(Math.abs(power1),
